@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Login / Signup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="home.html">
+                <i class="fas fa-crown me-2"></i>LuxeCart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html"><i class="fas fa-store me-1"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart me-1"></i> Cart
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="login.html"><i class="fas fa-user me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html"><i class="fas fa-cog me-1"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== AUTH SECTION ===== -->
+    <section class="auth-section">
+        <div class="container-fluid g-0">
+            <div class="row g-0 min-vh-100">
+                
+                <div class="col-lg-6 d-none d-lg-block auth-left-side">
+                    <div class="h-100 d-flex flex-column justify-content-center align-items-center text-white p-5">
+                        <div class="overlay"></div>
+                        <div class="content position-relative z-2 text-center">
+                            <h1 class="display-5 fw-bold mb-4">Welcome to LuxeCart</h1>
+                            <p class="lead mb-5">Experience premium shopping with exclusive products and seamless service.</p>
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="feature-item p-4">
+                                        <i class="fas fa-shipping-fast fa-2x mb-3"></i>
+                                        <h5>Free Delivery</h5>
+                                        <p class="small">On orders above Rs.999</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item p-4">
+                                        <i class="fas fa-shield-alt fa-2x mb-3"></i>
+                                        <h5>Secure Payments</h5>
+                                        <p class="small">256-bit SSL encryption</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item p-4">
+                                        <i class="fas fa-headset fa-2x mb-3"></i>
+                                        <h5>24/7 Support</h5>
+                                        <p class="small">Dedicated customer care</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-lg-6 d-flex align-items-center justify-content-center py-5 py-lg-0">
+                    <div class="auth-form-container w-100 px-3 px-md-5" style="max-width: 500px;">
+                        <!-- Brand Logo -->
+                        <div class="text-center mb-5">
+                            <div class="auth-logo mb-3">
+                                <i class="fas fa-crown fa-3x" style="color: #0a192f;"></i>
+                            </div>
+                            <h2 class="fw-bold">LuxeCart Account</h2>
+                            <p class="text-muted">Access your dashboard or create a new account</p>
+                        </div>
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-pills nav-justified mb-4" id="authTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active w-100 py-3" id="login-tab" data-bs-toggle="tab" data-bs-target="#login">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link w-100 py-3" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signup">
+                                    <i class="fas fa-user-plus me-2"></i> Sign Up
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+                            <!-- Login Tab -->
+                            <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                <form id="loginForm" class="needs-validation" novalidate>
+                                    <div class="mb-4">
+                                        <label for="loginEmail" class="form-label fw-semibold">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="fas fa-envelope text-muted"></i>
+                                            </span>
+                                            <input type="email" class="form-control py-3" id="loginEmail" placeholder="Enter your email" required>
+                                            <div class="invalid-feedback">
+                                                Please enter a valid email.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="loginPassword" class="form-label fw-semibold">Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="fas fa-lock text-muted"></i>
+                                            </span>
+                                            <input type="password" class="form-control py-3" id="loginPassword" placeholder="Enter your password" required>
+                                            <button type="button" class="btn btn-outline-secondary" id="toggleLoginPassword">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <div class="invalid-feedback">
+                                                Please enter your password.
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between mt-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                                <label class="form-check-label small" for="rememberMe">
+                                                    Remember me
+                                                </label>
+                                            </div>
+                                            <a href="#" class="small text-decoration-none">Forgot Password?</a>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-bold mb-4">
+                                        <i class="fas fa-sign-in-alt me-2"></i> Sign In
+                                    </button>
+
+                                    <div class="text-center mb-3">
+                                        <span class="text-muted">Or continue with</span>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-outline-dark btn-lg py-2">
+                                            <i class="fab fa-google me-2"></i> Google
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary btn-lg py-2">
+                                            <i class="fab fa-facebook-f me-2"></i> Facebook
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Signup Tab -->
+                            <div class="tab-pane fade" id="signup" role="tabpanel">
+                                <form id="signupForm" class="needs-validation" novalidate>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="firstName" class="form-label fw-semibold">First Name</label>
+                                            <input type="text" class="form-control py-3" id="firstName" placeholder="First Name" required>
+                                            <div class="invalid-feedback">
+                                                Please enter your first name.
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="lastName" class="form-label fw-semibold">Last Name</label>
+                                            <input type="text" class="form-control py-3" id="lastName" placeholder="Last Name" required>
+                                            <div class="invalid-feedback">
+                                                Please enter your last name.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="signupEmail" class="form-label fw-semibold">Email Address</label>
+                                        <input type="email" class="form-control py-3" id="signupEmail" placeholder="youremail@gmail.com" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid email.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="signupPassword" class="form-label fw-semibold">Password</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control py-3" id="signupPassword" placeholder="Create a password" required>
+                                            <button type="button" class="btn btn-outline-secondary" id="toggleSignupPassword">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <div class="invalid-feedback">
+                                                Password must be at least 8 characters.
+                                            </div>
+                                        </div>
+                                        <div class="form-text">
+                                            <i class="fas fa-info-circle me-1"></i> Minimum 8 characters with letters and numbers
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="confirmPassword" class="form-label fw-semibold">Confirm Password</label>
+                                        <input type="password" class="form-control py-3" id="confirmPassword" placeholder="Confirm password" required>
+                                        <div class="invalid-feedback">
+                                            Passwords must match.
+                                        </div>
+                                    </div>
+
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label small" for="agreeTerms">
+                                            I agree to the <a href="#" class="text-decoration-none">Terms & Conditions</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            You must agree before submitting.
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-bold">
+                                        <i class="fas fa-user-plus me-2"></i> Create Account
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Link -->
+                        <div class="text-center mt-5">
+                            <p class="text-muted small">
+                                By continuing, you agree to LuxeCart's 
+                                <a href="#" class="text-decoration-none">Terms of Service</a> and 
+                                <a href="#" class="text-decoration-none">Privacy Policy</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script src="js/script.js"></script>
+
+
+    <script>
+     
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const icon = button.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        document.getElementById('toggleLoginPassword').addEventListener('click', function() {
+            togglePassword('loginPassword', this);
+        });
+
+        document.getElementById('toggleSignupPassword').addEventListener('click', function() {
+            togglePassword('signupPassword', this);
+        });
+
+       
+        (function () {
+            'use strict'
+
+    
+            var forms = document.querySelectorAll('.needs-validation')
+
+     
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    } else {
+                        event.preventDefault();
+                        
+                        if (form.id === 'signupForm') {
+                            const password = document.getElementById('signupPassword').value;
+                            const confirmPassword = document.getElementById('confirmPassword').value;
+                            
+                            if (password !== confirmPassword) {
+                                alert('Passwords do not match!');
+                                return;
+                            }
+                            
+                            alert('Account created successfully! You can now login.');
+                        } else {
+                            alert('Login successful! Redirecting to dashboard...');
+                            
+                        }
+                    }
+                    
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>
+</html>

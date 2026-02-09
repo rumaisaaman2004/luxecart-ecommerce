@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | All Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="home.html">
+                <i class="fas fa-crown me-2"></i>LuxeCart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html"><i class="fas fa-store me-1"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart me-1"></i> Cart
+                            <span class="badge bg-warning text-dark ms-1">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-user me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html"><i class="fas fa-cog me-1"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <div class="page-header py-5 mt-5" style="background: linear-gradient(rgba(10,25,47,0.9), rgba(10,25,47,0.9)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); background-size: cover;">
+        <div class="container text-center text-white">
+            <h1 class="display-5 fw-bold">Our Premium Collection</h1>
+            <p class="lead">Discover top-quality products curated just for you.</p>
+        </div>
+    </div>
+
+   
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3 mb-4">
+                    <div class="card shadow border-0 p-4">
+                        <h5 class="fw-bold mb-4"><i class="fas fa-filter me-2"></i>Filters</h5>
+
+                        <!-- Category Filter -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Category</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat1">
+                                <label class="form-check-label" for="cat1">Electronics</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat2">
+                                <label class="form-check-label" for="cat2">Fashion</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat3">
+                                <label class="form-check-label" for="cat3">Home & Living</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat4">
+                                <label class="form-check-label" for="cat4">Beauty</label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Price Range</h6>
+                            <input type="range" class="form-range" min="0" max="50000" step="1000">
+                            <div class="d-flex justify-content-between small">
+                                <span>Rs.0</span>
+                                <span>Rs.50,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Sort By -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Sort By</h6>
+                            <select class="form-select">
+                                <option>Newest First</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Popularity</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-gold w-100">Apply Filters</button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="col-lg-9">
+                    <div class="row g-4">
+                        <!-- Product 1 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card product-card shadow border-0 h-100">
+                                <div class="card-img-wrapper">
+                                    <img src="images/joggers.png" class="card-img-top" alt="Sports Shoes">
+                                    <span class="product-badge bg-danger">30% OFF</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Pro Runner Shoes</h5>
+                                    <p class="text-muted small">Lightweight, durable sports shoes for running.</p>
+                                    <div class="mt-auto">
+                                        <p class="price fw-bold">Rs.3,499 <del class="text-muted small">Rs.4,999</del></p>
+                                        <div class="d-grid gap-2">
+                                            <a href="product-details.html" class="btn btn-outline-primary btn-sm">View Details</a>
+                                            <button class="btn btn-gold btn-sm"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card product-card shadow border-0 h-100">
+                                <div class="card-img-wrapper">
+                                    <img src="images/watch.png" class="card-img-top" alt="Smart Watch">
+                                    <span class="product-badge bg-success">New</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Fitness Tracker</h5>
+                                    <p class="text-muted small">Track heart rate, steps, and sleep patterns.</p>
+                                    <div class="mt-auto">
+                                        <p class="price fw-bold">Rs.2,999</p>
+                                        <div class="d-grid gap-2">
+                                            <a href="product-details.html" class="btn btn-outline-primary btn-sm">View Details</a>
+                                            <button class="btn btn-gold btn-sm"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card product-card shadow border-0 h-100">
+                                <div class="card-img-wrapper">
+                                    <img src="images/product1.avif" class="card-img-top" alt="Headphones">
+                                    <span class="product-badge bg-warning">Bestseller</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Noise Cancelling Headphones</h5>
+                                    <p class="text-muted small">Premium sound quality with active noise cancellation.</p>
+                                    <div class="mt-auto">
+                                        <p class="price fw-bold">Rs.5,999</p>
+                                        <div class="d-grid gap-2">
+                                            <a href="product-details.html" class="btn btn-outline-primary btn-sm">View Details</a>
+                                            <button class="btn btn-gold btn-sm"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card product-card shadow border-0 h-100">
+                                <div class="card-img-wrapper">
+                                    <img src="images/product3.png" class="card-img-top" alt="Smartphone">
+                                    <span class="product-badge bg-info">Just Launched</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Smartphone Ultra</h5>
+                                    <p class="text-muted small">128GB, 5G, 48MP triple camera.</p>
+                                    <div class="mt-auto">
+                                        <p class="price fw-bold">Rs.29,999</p>
+                                        <div class="d-grid gap-2">
+                                            <a href="product-details.html" class="btn btn-outline-primary btn-sm">View Details</a>
+                                            <button class="btn btn-gold btn-sm"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card product-card shadow border-0 h-100">
+                                <div class="card-img-wrapper">
+                                    <img src="images/camera.png" class="card-img-top" alt="Camera">
+                                    <span class="product-badge bg-danger">Limited Stock</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">DSLR Camera</h5>
+                                    <p class="text-muted small">Professional photography with 24MP sensor.</p>
+                                    <div class="mt-auto">
+                                        <p class="price fw-bold">Rs.45,999</p>
+                                        <div class="d-grid gap-2">
+                                            <a href="product-details.html" class="btn btn-outline-primary btn-sm">View Details</a>
+                                            <button class="btn btn-gold btn-sm"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card product-card shadow border-0 h-100">
+                                <div class="card-img-wrapper">
+                                    <img src="images/gaming.png" class="card-img-top" alt="Gaming Console">
+                                    <span class="product-badge bg-success">Free Delivery</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Gaming Console</h5>
+                                    <p class="text-muted small">Next-gen gaming with 4K HDR support.</p>
+                                    <div class="mt-auto">
+                                        <p class="price fw-bold">Rs.39,999</p>
+                                        <div class="d-grid gap-2">
+                                            <a href="product-details.html" class="btn btn-outline-primary btn-sm">View Details</a>
+                                            <button class="btn btn-gold btn-sm"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                
+                    <nav class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER (Same as Home) ===== -->
+    <footer class="footer-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-heading mb-3">
+                        <i class="fas fa-crown me-2"></i>LuxeCart
+                    </h4>
+                    <p class="footer-text">We bring you premium products with exceptional quality and customer service. Shop with confidence.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="footer-heading mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="footer-link">Home</a></li>
+                        <li><a href="products.html" class="footer-link">All Products</a></li>
+                        <li><a href="cart.html" class="footer-link">My Cart</a></li>
+                        <li><a href="login.html" class="footer-link">Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Help Center</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading mb-3">Contact Info</h5>
+                    <ul class="list-unstyled footer-text">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Mall Road, Lahore</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope me-2"></i> support@luxecart.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="text-center mt-4">
+                <p class="mb-0">&copy; 2026 <strong>LuxeCart</strong>. All rights reserved.</p>
+                <p class="small">Designed with <i class="fas fa-heart text-danger"></i> for premium shopping experience.</p>
+            </div>
+        </div>
+    </footer>
+
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

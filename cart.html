@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Shopping Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="home.html">
+                <i class="fas fa-crown me-2"></i>LuxeCart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html"><i class="fas fa-store me-1"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cart.html">
+                            <i class="fas fa-shopping-cart me-1"></i> Cart
+                            <span class="badge bg-warning text-dark ms-1">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-user me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html"><i class="fas fa-cog me-1"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CART SECTION ===== -->
+    <section class="cart-section py-5 mt-5">
+        <div class="container">
+            <h2 class="fw-bold mb-4"><i class="fas fa-shopping-cart me-2"></i>Your Shopping Cart</h2>
+
+            <!-- Cart Items -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-body p-4">
+                            <!-- Cart Item 1 -->
+                            <div class="row align-items-center border-bottom pb-4 mb-4">
+                                <div class="col-md-2">
+                                    <img src="images/product1.avif" class="img-fluid rounded" alt="Headphones">
+                                </div>
+                                <div class="col-md-5">
+                                    <h6 class="fw-bold">Premium Wireless Headphones</h6>
+                                    <p class="text-muted small mb-0">Color: Black</p>
+                                    <p class="text-muted small">Sold by: AudioPro</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="input-group input-group-sm">
+                                        <button class="btn btn-outline-secondary" onclick="updateQty('qty1', -1)">-</button>
+                                        <input type="text" class="form-control text-center" id="qty1" value="1" readonly>
+                                        <button class="btn btn-outline-secondary" onclick="updateQty('qty1', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <h6 class="fw-bold">Rs.5,999</h6>
+                                </div>
+                                <div class="col-md-1 text-end">
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Cart Item 2 -->
+                            <div class="row align-items-center border-bottom pb-4 mb-4">
+                                <div class="col-md-2">
+                                    <img src="images/camera.png" class="img-fluid rounded" alt="Smart Watch">
+                                </div>
+                                <div class="col-md-5">
+                                    <h6 class="fw-bold">Smart Watch Pro</h6>
+                                    <p class="text-muted small mb-0">Color: Silver</p>
+                                    <p class="text-muted small">Sold by: TechGear</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="input-group input-group-sm">
+                                        <button class="btn btn-outline-secondary" onclick="updateQty('qty2', -1)">-</button>
+                                        <input type="text" class="form-control text-center" id="qty2" value="2" readonly>
+                                        <button class="btn btn-outline-secondary" onclick="updateQty('qty2', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <h6 class="fw-bold">Rs.8,999</h6>
+                                </div>
+                                <div class="col-md-1 text-end">
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Cart Item 3 -->
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    <img src="images/joggers.png" class="img-fluid rounded" alt="Shoes">
+                                </div>
+                                <div class="col-md-5">
+                                    <h6 class="fw-bold">Pro Runner Shoes</h6>
+                                    <p class="text-muted small mb-0">Size: 42</p>
+                                    <p class="text-muted small">Sold by: SportFit</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="input-group input-group-sm">
+                                        <button class="btn btn-outline-secondary" onclick="updateQty('qty3', -1)">-</button>
+                                        <input type="text" class="form-control text-center" id="qty3" value="1" readonly>
+                                        <button class="btn btn-outline-secondary" onclick="updateQty('qty3', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <h6 class="fw-bold">Rs.3,499</h6>
+                                </div>
+                                <div class="col-md-1 text-end">
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Continue Shopping Button -->
+                    <div class="d-flex justify-content-between">
+                        <a href="products.html" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                        </a>
+                        <button class="btn btn-outline-danger" onclick="clearCart()">
+                            <i class="fas fa-trash-alt me-2"></i> Clear Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="card shadow border-0">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal (3 items)</span>
+                                <span>Rs.18,497</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <span class="text-success">FREE</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax</span>
+                                <span>Rs.1,850</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <h5 class="fw-bold">Total</h5>
+                                <h5 class="fw-bold text-primary">Rs.20,347</h5>
+                            </div>
+
+                        
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Promo Code</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Enter code">
+                                    <button class="btn btn-outline-secondary">Apply</button>
+                                </div>
+                            </div>
+
+             
+                            <button class="btn btn-gold btn-lg w-100 mb-3" onclick="checkout()">
+                                <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                            </button>
+
+                            <!-- Payment Options -->
+                            <div class="text-center">
+                                <p class="small text-muted">We accept:</p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <i class="fab fa-cc-visa fa-2x text-primary"></i>
+                                    <i class="fab fa-cc-mastercard fa-2x text-danger"></i>
+                                    <i class="fab fa-cc-paypal fa-2x text-info"></i>
+                                    <i class="fab fa-cc-amazon-pay fa-2x text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-heading mb-3">
+                        <i class="fas fa-crown me-2"></i>LuxeCart
+                    </h4>
+                    <p class="footer-text">We bring you premium products with exceptional quality and customer service. Shop with confidence.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="footer-heading mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="footer-link">Home</a></li>
+                        <li><a href="products.html" class="footer-link">All Products</a></li>
+                        <li><a href="cart.html" class="footer-link">My Cart</a></li>
+                        <li><a href="login.html" class="footer-link">Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Help Center</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading mb-3">Contact Info</h5>
+                    <ul class="list-unstyled footer-text">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Mall Road, Lahore</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope me-2"></i> support@luxecart.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="text-center mt-4">
+                <p class="mb-0">&copy; 2026 <strong>LuxeCart</strong>. All rights reserved.</p>
+                <p class="small">Designed with <i class="fas fa-heart text-danger"></i> for premium shopping experience.</p>
+            </div>
+        </div>
+    </footer>
+
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
+    <script src="js/script.js"></script>
+
+
+    <script>
+    
+        function updateQty(inputId, change) {
+            let input = document.getElementById(inputId);
+            let currentQty = parseInt(input.value);
+            let newQty = currentQty + change;
+            if (newQty < 1) newQty = 1;
+            input.value = newQty;
+            updateTotals();
+        }
+
+   
+        function removeItem(button) {
+            let itemRow = button.closest('.row');
+            itemRow.remove();
+            updateCartCount();
+            updateTotals();
+        }
+
+
+        function clearCart() {
+            if (confirm("Are you sure you want to clear your cart?")) {
+                document.querySelectorAll('.row.align-items-center').forEach(row => {
+                    if (row.classList.contains('border-bottom') || row.classList.contains('pb-4')) {
+                        row.remove();
+                    }
+                });
+                updateCartCount();
+                updateTotals();
+            }
+        }
+
+        
+        function updateCartCount() {
+            let itemCount = document.querySelectorAll('.row.align-items-center').length - 1;
+            let badge = document.querySelector('.badge.bg-warning');
+            badge.textContent = itemCount > 0 ? itemCount : '0';
+        }
+
+        
+        function updateTotals() {
+            
+            console.log("Totals updated");
+        }
+
+        function checkout() {
+            alert("Proceeding to checkout... (This is a demo)");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="home.html">
+                <i class="fas fa-crown me-2"></i>LuxeCart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html"><i class="fas fa-store me-1"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart me-1"></i> Cart
+                            <span class="badge bg-warning text-dark ms-1">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-user me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html"><i class="fas fa-cog me-1"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!--PRODUCT DETAILS SECTION  -->
+    <section class="product-details py-5 mt-5">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Product Details</li>
+                </ol>
+            </nav>
+
+            <div class="row g-5">
+                <!-- Product Images -->
+                <div class="col-lg-6">
+                    <div class="main-image mb-4 text-center">
+                        <img id="mainProductImage" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded shadow-lg" alt="Wireless Headphones">
+                    </div>
+                    <div class="thumbnail-images d-flex justify-content-center gap-3">
+                        <img src="images/product1.avif" class="img-thumbnail active-thumbnail" width="80" alt="Thumb 1" onclick="changeImage(this.src)">
+                        <img src="images/headphone2.png" class="img-thumbnail" width="80" alt="Thumb 2" onclick="changeImage(this.src)">
+                        <img src="images/head3.png" class="img-thumbnail" width="80" alt="Thumb 3" onclick="changeImage(this.src)">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <span class="badge bg-danger mb-2">Limited Stock</span>
+                        <h1 class="fw-bold mb-3">Premium Wireless Headphones</h1>
+                        <div class="rating mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                            <span class="ms-2">4.5 (128 Reviews)</span>
+                        </div>
+                        <p class="lead fw-bold text-primary fs-2 mb-4">Rs.5,999 <del class="text-muted fs-6">Rs.8,999</del> <span class="badge bg-success ms-2">33% OFF</span></p>
+                        
+                        <p class="text-muted mb-4">
+                            Experience crystal-clear sound with our premium wireless headphones. Featuring active noise cancellation, 30-hour battery life, and memory foam ear cushions for maximum comfort.
+                        </p>
+
+                        <!-- Features -->
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i> Active Noise Cancellation</li>
+                            <li><i class="fas fa-check text-success me-2"></i> 30 Hours Playback</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Bluetooth 5.2</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Voice Assistant Support</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Foldable & Portable</li>
+                        </ul>
+
+                        <!-- Color Selection -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Color:</h6>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-dark btn-sm active-color">Black</button>
+                                <button class="btn btn-outline-dark btn-sm">White</button>
+                                <button class="btn btn-outline-dark btn-sm">Blue</button>
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Quantity:</h6>
+                            <div class="input-group" style="width: 150px;">
+                                <button class="btn btn-outline-secondary" onclick="decreaseQty()">-</button>
+                                <input type="text" class="form-control text-center" id="quantity" value="1" readonly>
+                                <button class="btn btn-outline-secondary" onclick="increaseQty()">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex flex-wrap gap-3 mb-5">
+                            <button class="btn btn-gold btn-lg flex-grow-1">
+                                <i class="fas fa-cart-plus me-2"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg flex-grow-1">
+                                <i class="fas fa-bolt me-2"></i> Buy Now
+                            </button>
+                        </div>
+
+                        <!-- Additional Info -->
+                        <div class="additional-info">
+                            <p><i class="fas fa-shipping-fast me-2"></i> <strong>Free Delivery</strong> in 2-3 days</p>
+                            <p><i class="fas fa-undo me-2"></i> <strong>30-Day Return</strong> policy</p>
+                            <p><i class="fas fa-shield-alt me-2"></i> <strong>2-Year Warranty</strong> included</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="productTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description">Description</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs">Specifications</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews">Reviews (128)</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-4 border border-top-0 rounded-bottom shadow-sm" id="productTabContent">
+                        
+                        <div class="tab-pane fade show active" id="description">
+                            <h5>Detailed Description</h5>
+                            <p>These premium wireless headphones are designed for audiophiles and casual listeners alike. With advanced noise cancellation technology, you can immerse yourself in music without any distractions.</p>
+                            <p>Enjoy up to 30 hours of battery life on a single charge, and with fast charging, just 10 minutes gives you 3 hours of playback. The memory foam ear cushions provide all-day comfort.</p>
+                        </div>
+
+                  
+                        <div class="tab-pane fade" id="specs">
+                            <table class="table">
+                                <tbody>
+                                    <tr><th>Brand</th><td>AudioPro</td></tr>
+                                    <tr><th>Model</th><td>WH-2023</td></tr>
+                                    <tr><th>Battery Life</th><td>30 hours</td></tr>
+                                    <tr><th>Bluetooth</th><td>Version 5.2</td></tr>
+                                    <tr><th>Weight</th><td>265 grams</td></tr>
+                                    <tr><th>Warranty</th><td>2 Years</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                       
+                        <div class="tab-pane fade" id="reviews">
+                            <div class="review">
+                                <div class="d-flex justify-content-between">
+                                    <h6>Rahul Sharma</h6>
+                                    <div class="rating small">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="far fa-star text-warning"></i>
+                                    </div>
+                                </div>
+                                <p class="small text-muted">Posted on 15 Jan 2026</p>
+                                <p>Excellent sound quality and very comfortable. Battery life is as advertised.</p>
+                            </div>
+                            <hr>
+                            <div class="review">
+                                <div class="d-flex justify-content-between">
+                                    <h6>Priya Verma</h6>
+                                    <div class="rating small">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                    </div>
+                                </div>
+                                <p class="small text-muted">Posted on 10 Jan 2026</p>
+                                <p>Best headphones I've ever owned. Noise cancellation works perfectly in noisy environments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-heading mb-3">
+                        <i class="fas fa-crown me-2"></i>LuxeCart
+                    </h4>
+                    <p class="footer-text">We bring you premium products with exceptional quality and customer service. Shop with confidence.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="footer-heading mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="footer-link">Home</a></li>
+                        <li><a href="products.html" class="footer-link">All Products</a></li>
+                        <li><a href="cart.html" class="footer-link">My Cart</a></li>
+                        <li><a href="login.html" class="footer-link">Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Help Center</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading mb-3">Contact Info</h5>
+                    <ul class="list-unstyled footer-text">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Mall Road, Lahore </li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope me-2"></i> support@luxecart.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="text-center mt-4">
+                <p class="mb-0">&copy; 2026 <strong>LuxeCart</strong>. All rights reserved.</p>
+                <p class="small">Designed with <i class="fas fa-heart text-danger"></i> for premium shopping experience.</p>
+            </div>
+        </div>
+    </footer>
+
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script src="js/script.js"></script>
+
+   
+    <script>
+      
+        function changeImage(src) {
+            document.getElementById('mainProductImage').src = src;
+            document.querySelectorAll('.img-thumbnail').forEach(thumb => {
+                thumb.classList.remove('active-thumbnail');
+            });
+            event.target.classList.add('active-thumbnail');
+        }
+
+        function increaseQty() {
+            let qtyInput = document.getElementById('quantity');
+            let currentQty = parseInt(qtyInput.value);
+            qtyInput.value = currentQty + 1;
+        }
+
+        function decreaseQty() {
+            let qtyInput = document.getElementById('quantity');
+            let currentQty = parseInt(qtyInput.value);
+            if (currentQty > 1) {
+                qtyInput.value = currentQty - 1;
+            }
+        }
+
+        document.querySelectorAll('.btn-outline-dark.btn-sm').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.btn-outline-dark.btn-sm').forEach(b => {
+                    b.classList.remove('active-color');
+                });
+                this.classList.add('active-color');
+            });
+        });
+    </script>
+</body>
+</html>

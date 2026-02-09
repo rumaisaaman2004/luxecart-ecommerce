@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Admin Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .view-store-item {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%);
+            border-left: 4px solid #d4af37 !important;
+            margin-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2) !important;
+        }
+        
+        .view-store-item:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.15) 100%) !important;
+            border-left-color: #d4af37 !important;
+        }
+        
+        .view-store-item .sidebar-icon {
+            background: #d4af37 !important;
+            color: white !important;
+        }
+        
+        .view-store-item span {
+            color: #0a192f !important;
+            font-weight: 600 !important;
+        }
+        
+        .view-store-item i {
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+<div class="d-flex" id="wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar-wrapper border-end" id="sidebar-wrapper">
+     
+        <div class="sidebar-header text-center py-4 position-relative">
+            <button class="btn btn-sm btn-danger sidebar-close-btn" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <div class="sidebar-logo">
+                    <i class="fas fa-crown fa-2x text-gold"></i>
+                </div>
+                <div class="ms-3">
+                    <h4 class="fw-bold mb-0">LuxeCart</h4>
+                   
+                </div>
+            </div>
+            <div class="sidebar-divider"></div>
+        </div>
+        
+        <!-- Sidebar Menu -->
+        <div class="sidebar-menu">
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action active" data-page="dashboard">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <span class="ms-3">Dashboard</span>
+                    </div>
+                </a>
+                <a class="list-group-item list-group-item-action" data-page="products">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <span class="ms-3">Products</span>
+                    </div>
+                </a>
+                <a class="list-group-item list-group-item-action" data-page="orders">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <span class="ms-3">Orders</span>
+                        <span class="badge bg-danger ms-auto">12</span>
+                    </div>
+                </a>
+                <a class="list-group-item list-group-item-action" data-page="customers">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span class="ms-3">Customers</span>
+                    </div>
+                </a>
+                <a class="list-group-item list-group-item-action" data-page="analytics">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <span class="ms-3">Analytics</span>
+                    </div>
+                </a>
+                <a class="list-group-item list-group-item-action" data-page="settings">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <span class="ms-3">Settings</span>
+                    </div>
+                </a>
+                
+      
+                <a class="list-group-item list-group-item-action view-store-item" href="home.html" target="_blank" id="viewStoreBtn">
+                    <div class="d-flex align-items-center">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <span class="ms-3">View Store</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer p-4 border-top">
+            <div class="d-flex align-items-center mb-3">
+                <div class="user-avatar me-3">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=0a192f&color=fff&bold=true" 
+                         class="rounded-circle" width="45" alt="Admin">
+                </div>
+                <div class="user-info">
+                    <h6 class="mb-0 fw-semibold">Admin User</h6>
+                    <small class="text-muted">Super Administrator</small>
+                </div>
+            </div>
+            <a href="home.html" class="btn btn-outline-dark btn-sm w-100 d-flex align-items-center justify-content-center">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+        </div>
+    </div>
+
+
+    <div id="page-content-wrapper">
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3 shadow-sm">
+            <div class="container-fluid px-3">
+                
+                <button class="btn btn-dark btn-sm me-3" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                
+                <div class="navbar-brand d-none d-md-block">
+                    <div class="d-flex align-items-center">
+                        
+                        <span class="fw-bold" id="page-title">Dashboard</span>
+                    </div>
+                </div>
+                
+                
+                <div class="navbar-nav ms-auto align-items-center">
+                    
+                    <div class="nav-item me-4 d-none d-lg-block">
+                        <div class="d-flex align-items-center">
+                            <div class="vr"></div>
+                        </div>
+                    </div>
+                    
+                  
+                    <div class="nav-item dropdown me-1">
+                        <a class="nav-link position-relative" href="#" id="notificationsDropdown" data-bs-toggle="dropdown">
+                            <div class="notification-icon">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">5</span>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="min-width: 320px;">
+                            <div class="dropdown-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 fw-bold">Notifications</h6>
+                                <span class="badge bg-primary">5 new</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            
+                            <a class="dropdown-item d-flex align-items-center py-3" href="#">
+                                <div class="notification-icon-wrapper bg-primary text-white me-3">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">New Order Received</div>
+                                    <small class="text-muted">Order #ORD-7845</small>
+                                </div>
+                                <small class="text-muted ms-2">2 min ago</small>
+                            </a>
+                            
+                            <a class="dropdown-item d-flex align-items-center py-3" href="#">
+                                <div class="notification-icon-wrapper bg-success text-white me-3">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">New Customer</div>
+                                    <small class="text-muted">Rumaisa Aman registered</small>
+                                </div>
+                                <small class="text-muted ms-2">1 hour ago</small>
+                            </a>
+                            
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-center text-primary fw-semibold" href="#">
+                                View all notifications
+                            </a>
+                        </div>
+                    </div>
+                    
+                   
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" 
+                           id="userDropdown" data-bs-toggle="dropdown">
+                            
+                            <span class="d-none d-md-inline fw-semibold">Admin</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end shadow-lg border-0">
+                            <div class="dropdown-header">
+                                <h6 class="mb-0">Admin Panel</h6>
+                                <small class="text-muted">Super Administrator</small>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-page="profile">
+                                <i class="fas fa-user me-2"></i> My Profile
+                            </a>
+                            <a class="dropdown-item" href="#" data-page="account-settings">
+                                <i class="fas fa-cog me-2"></i> Account Settings
+                            </a>
+                            <a class="dropdown-item" href="#" data-page="help-center">
+                                <i class="fas fa-question-circle me-2"></i> Help Center
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-danger" href="home.html">
+                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+    
+        <div class="container-fluid px-4 py-4">
+            <div id="dynamic-content">
+            </div>
+        </div>
+
+   
+        <footer class="footer border-top py-3">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <span class="text-muted">
+                            © 2026 LuxeCart Admin Panel 
+                        </span>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <span class="text-muted">
+                            <i class="fas fa-circle text-success me-1"></i>
+                            System Status: <strong class="text-success">Operational</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+
+
+<!-- DASHBOARD PAGE -->
+<div id="dashboard-content" class="page-template" style="display: none;">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Dashboard Overview</h1>
+        <button class="btn btn-primary">
+            <i class="fas fa-download me-2"></i> Export Report
+        </button>
+    </div>
+
+  
+    <div class="row g-4 mb-4">
+        <!-- Revenue Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Revenue</h6>
+                            <h3 class="fw-bold mb-0">Rs.2.84L</h3>
+                            <span class="text-success small">
+                                <i class="fas fa-arrow-up me-1"></i> 12.5%
+                            </span>
+                        </div>
+                        <div class="stats-icon bg-primary">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Orders</h6>
+                            <h3 class="fw-bold mb-0">1,248</h3>
+                            <span class="text-success small">
+                                <i class="fas fa-arrow-up me-1"></i> 8.2%
+                            </span>
+                        </div>
+                        <div class="stats-icon bg-success">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Customers</h6>
+                            <h3 class="fw-bold mb-0">5,642</h3>
+                            <span class="text-success small">
+                                <i class="fas fa-arrow-up me-1"></i> 5.7%
+                            </span>
+                        </div>
+                        <div class="stats-icon bg-warning">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avg. Order Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Avg. Order Value</h6>
+                            <h3 class="fw-bold mb-0">Rs.2,280</h3>
+                            <span class="text-danger small">
+                                <i class="fas fa-arrow-down me-1"></i> 2.3%
+                            </span>
+                        </div>
+                        <div class="stats-icon bg-info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+   
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">Sales Overview (Last 7 Months)</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="salesChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">Top Selling Products</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item border-0 d-flex align-items-center py-3">
+                            <div class="product-img me-3">
+                                <img src="images/product1.avif" 
+                                     class="rounded" width="45" alt="Headphones">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Wireless Headphones</h6>
+                                <small class="text-muted">128 sold</small>
+                            </div>
+                            <span class="badge bg-primary">Rs.5,999</span>
+                        </div>
+                        
+                        <div class="list-group-item border-0 d-flex align-items-center py-3">
+                            <div class="product-img me-3">
+                                <img src="images/smartwatch.png" 
+                                     class="rounded" width="45" alt="Watch">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Smart Watch Pro</h6>
+                                <small class="text-muted">94 sold</small>
+                            </div>
+                            <span class="badge bg-primary">Rs.8,999</span>
+                        </div>
+                        
+                        <div class="list-group-item border-0 d-flex align-items-center py-3">
+                            <div class="product-img me-3">
+                                <img src="images/joggers.png" 
+                                     class="rounded" width="45" alt="Shoes">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Pro Runner Shoes</h6>
+                                <small class="text-muted">76 sold</small>
+                            </div>
+                            <span class="badge bg-primary">Rs.3,499</span>
+                        </div>
+                        
+                        <div class="list-group-item border-0 d-flex align-items-center py-3">
+                            <div class="product-img me-3">
+                                <img src="images/product3.png" 
+                                     class="rounded" width="45" alt="Phone">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Smartphone X</h6>
+                                <small class="text-muted">52 sold</small>
+                            </div>
+                            <span class="badge bg-primary">Rs.24,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                    <h5 class="fw-bold mb-0">Recent Orders</h5>
+                    <a href="#" class="btn btn-sm btn-outline-primary">View All Orders</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-semibold">#ORD-7842</td>
+                                    <td>dular fatima </td>
+                                    <td>08 Feb 2026</td>
+                                    <td>Rs.12,499</td>
+                                    <td><span class="badge bg-success">Delivered</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">#ORD-7841</td>
+                                    <td>zubala</td>
+                                    <td>07 Feb 2026</td>
+                                    <td>Rs.5,999</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">#ORD-7840</td>
+                                    <td>rumaisa aman</td>
+                                    <td>07 Feb 2026</td>
+                                    <td>Rs.8,999</td>
+                                    <td><span class="badge bg-info">Shipped</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">#ORD-7839</td>
+                                    <td>sameeha</td>
+                                    <td>06 Feb 2026</td>
+                                    <td>Rs.24,999</td>
+                                    <td><span class="badge bg-danger">Cancelled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">#ORD-7838</td>
+                                    <td>daneen</td>
+                                    <td>06 Feb 2026</td>
+                                    <td>Rs.3,499</td>
+                                    <td><span class="badge bg-success">Delivered</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Stats -->
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Mobile Traffic</h5>
+                    <h3 class="fw-bold">68%</h3>
+                    <p class="text-muted mb-0">of total visits</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-shopping-cart fa-3x text-success mb-3"></i>
+                    <h5 class="fw-bold">Conversion Rate</h5>
+                    <h3 class="fw-bold">4.8%</h3>
+                    <p class="text-muted mb-0">visits to purchase</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                    <h5 class="fw-bold">Customer Satisfaction</h5>
+                    <h3 class="fw-bold">4.7/5</h3>
+                    <p class="text-muted mb-0">based on 1,024 reviews</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="products-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Products Management</h1>
+        <button class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i> Add New Product
+        </button>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+            <h5 class="fw-bold mb-0">All Products</h5>
+            <div class="d-flex">
+                <input type="text" class="form-control form-control-sm me-2" placeholder="Search products..." style="width: 200px;">
+                <button class="btn btn-sm btn-outline-primary">Filter</button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-semibold">#P001</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="images/product1.avif" 
+                                         class="rounded me-2" width="40" alt="Headphones">
+                                    <span>Wireless Headphones</span>
+                                </div>
+                            </td>
+                            <td>Electronics</td>
+                            <td>Rs.5,999</td>
+                            <td>128</td>
+                            <td><span class="badge bg-success">In Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">#P002</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="images/watch.png" 
+                                         class="rounded me-2" width="40" alt="Watch">
+                                    <span>Smart Watch Pro</span>
+                                </div>
+                            </td>
+                            <td>Electronics</td>
+                            <td>Rs.8,999</td>
+                            <td>94</td>
+                            <td><span class="badge bg-success">In Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">#P003</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="images/joggers.png" 
+                                         class="rounded me-2" width="40" alt="Shoes">
+                                    <span>Pro Runner Shoes</span>
+                                </div>
+                            </td>
+                            <td>Fashion</td>
+                            <td>Rs.3,499</td>
+                            <td>76</td>
+                            <td><span class="badge bg-warning">Low Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">#P004</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="images/product3.png" 
+                                         class="rounded me-2" width="40" alt="Phone">
+                                    <span>Smartphone X</span>
+                                </div>
+                            </td>
+                            <td>Electronics</td>
+                            <td>Rs.24,999</td>
+                            <td>52</td>
+                            <td><span class="badge bg-success">In Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ORDERS PAGE -->
+<div id="orders-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Orders Management</h1>
+        <div class="d-flex">
+            <input type="text" class="form-control form-control-sm me-2" placeholder="Search orders..." style="width: 200px;">
+            <button class="btn btn-sm btn-outline-primary me-2">Filter</button>
+            <button class="btn btn-sm btn-primary">
+                <i class="fas fa-plus me-1"></i> New Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+            <h5 class="fw-bold mb-0">Recent Orders</h5>
+            <div class="btn-group">
+                <button class="btn btn-sm btn-outline-primary active">All</button>
+                <button class="btn btn-sm btn-outline-primary">Pending</button>
+                <button class="btn btn-sm btn-outline-primary">Completed</button>
+                <button class="btn btn-sm btn-outline-primary">Cancelled</button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-semibold">#ORD-7845</td>
+                            <td>New Customer</td>
+                            <td>09 Feb 2026</td>
+                            <td>Rs.15,999</td>
+                            <td><span class="badge bg-primary">Processing</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold">#ORD-7844</td>
+                            <td>Regular Customer</td>
+                            <td>09 Feb 2026</td>
+                            <td>Rs.7,499</td>
+                            <td><span class="badge bg-info">Shipped</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CUSTOMERS PAGE -->
+<div id="customers-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Customers Management</h1>
+        <button class="btn btn-primary">
+            <i class="fas fa-user-plus me-2"></i> Add Customer
+        </button>
+    </div>
+    
+    <!-- Customers Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0">
+            <h5 class="fw-bold mb-0">All Customers</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-4">
+                            <div class="customer-avatar mx-auto mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Raheel+shokat&background=0a192f&color=fff" 
+                                     class="rounded-circle" width="60" alt="Customer">
+                            </div>
+                            <h6 class="fw-bold mb-1">Raheel shokat</h6>
+                            <p class="text-muted small mb-2">Raheel@gmail.com</p>
+                            <span class="badge bg-success">Active</span>
+                            <p class="text-muted small mt-2">12 Orders • Rs.1,24,990</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-4">
+                            <div class="customer-avatar mx-auto mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Pari&background=0a192f&color=fff" 
+                                     class="rounded-circle" width="60" alt="Customer">
+                            </div>
+                            <h6 class="fw-bold mb-1">Pari </h6>
+                            <p class="text-muted small mb-2">pari@gmail.com</p>
+                            <span class="badge bg-success">Active</span>
+                            <p class="text-muted small mt-2">8 Orders • Rs.89,990</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-4">
+                            <div class="customer-avatar mx-auto mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Amina+Pari&background=0a192f&color=fff" 
+                                     class="rounded-circle" width="60" alt="Customer">
+                            </div>
+                            <h6 class="fw-bold mb-1">Amina Pari</h6>
+                            <p class="text-muted small mb-2">amina@gmail.com</p>
+                            <span class="badge bg-success">Active</span>
+                            <p class="text-muted small mt-2">15 Orders • Rs.3,15,000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-4">
+                            <div class="customer-avatar mx-auto mb-3">
+                                <img src="https://ui-avatars.com/api/?name=Naila+Salman&background=0a192f&color=fff" 
+                                     class="rounded-circle" width="60" alt="Customer">
+                            </div>
+                            <h6 class="fw-bold mb-1">Naila Salman</h6>
+                            <p class="text-muted small mb-2">naila@gmail.com</p>
+                            <span class="badge bg-warning">Inactive</span>
+                            <p class="text-muted small mt-2">5 Orders • Rs.,995</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ANALYTICS PAGE -->
+<div id="analytics-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Analytics & Reports</h1>
+        <div class="d-flex">
+            <select class="form-select form-select-sm me-2" style="width: 150px;">
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+                <option>Last 3 months</option>
+                <option>Last 6 months</option>
+            </select>
+            <button class="btn btn-sm btn-primary">
+                <i class="fas fa-download me-1"></i> Export
+            </button>
+        </div>
+    </div>
+    
+    <!-- Analytics Charts -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">Traffic Sources</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="trafficChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">Revenue by Category</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="categoryChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="settings-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Settings</h1>
+        <button class="btn btn-primary" id="saveSettingsBtn">
+            <i class="fas fa-save me-2"></i> Save Changes
+        </button>
+    </div>
+    
+    <!-- Settings Tabs -->
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush" id="settings-tabs">
+                        <a class="list-group-item list-group-item-action active" data-bs-toggle="tab" href="#general-settings">
+                            <i class="fas fa-cog me-2"></i> General
+                        </a>
+                        <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#payment-settings">
+                            <i class="fas fa-credit-card me-2"></i> Payment
+                        </a>
+                        <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#notification-settings">
+                            <i class="fas fa-bell me-2"></i> Notifications
+                        </a>
+                        <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#security-settings">
+                            <i class="fas fa-shield-alt me-2"></i> Security
+                        </a>
+                        <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#store-settings">
+                            <i class="fas fa-store me-2"></i> Store Settings
+                        </a>
+                        <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#shipping-settings">
+                            <i class="fas fa-truck me-2"></i> Shipping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="tab-content">
+                        <!-- GENERAL SETTINGS -->
+                        <div class="tab-pane fade show active" id="general-settings">
+                            <h5 class="fw-bold mb-4">General Settings</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Store Name</label>
+                                    <input type="text" class="form-control" value="LuxeCart" placeholder="Enter store name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Store Email</label>
+                                    <input type="email" class="form-control" value="support@luxecart.com" placeholder="Enter email">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Store Currency</label>
+                                    <select class="form-select">
+                                        <option selected>Pak Rupee (Rs.)</option>
+                                        <option>US Dollar ($)</option>
+                                        <option>Euro (€)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Timezone</label>
+                                    <select class="form-select">
+                                        <option selected>Asia/Kolkata (IST)</option>
+                                        <option>UTC</option>
+                                        <option>America/New_York</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Store Description</label>
+                                    <textarea class="form-control" rows="3" placeholder="Enter store description">Premium online store for luxury products</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAYMENT SETTINGS -->
+                        <div class="tab-pane fade" id="payment-settings">
+                            <h5 class="fw-bold mb-4">Payment Settings</h5>
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-3">Payment Methods</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="stripe" checked>
+                                    <label class="form-check-label" for="stripe">
+                                        Stripe Payment
+                                    </label>
+                                    <small class="text-muted d-block">Accept credit/debit cards via Stripe</small>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="razorpay" checked>
+                                    <label class="form-check-label" for="razorpay">
+                                        Razorpay
+                                    </label>
+                                    <small class="text-muted d-block">Accept payments via Razorpay (India)</small>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="cod">
+                                    <label class="form-check-label" for="cod">
+                                        Cash on Delivery
+                                    </label>
+                                    <small class="text-muted d-block">Allow customers to pay on delivery</small>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="paypal">
+                                    <label class="form-check-label" for="paypal">
+                                        PayPal
+                                    </label>
+                                    <small class="text-muted d-block">Accept PayPal payments</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="fw-bold mb-3">Payment Configuration</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Test Mode</label>
+                                        <select class="form-select">
+                                            <option selected>Disabled</option>
+                                            <option>Enabled</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Currency</label>
+                                        <select class="form-select">
+                                            <option selected>Pak (Rs/-)</option>
+                                            <option>USD ($)</option>
+                                            <option>EUR (€)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NOTIFICATION SETTINGS -->
+                        <div class="tab-pane fade" id="notification-settings">
+                            <h5 class="fw-bold mb-4">Notification Settings</h5>
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-3">Email Notifications</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="newOrderEmail" checked>
+                                    <label class="form-check-label" for="newOrderEmail">
+                                        New Order Notifications
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="lowStockEmail" checked>
+                                    <label class="form-check-label" for="lowStockEmail">
+                                        Low Stock Alerts
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="customerRegEmail" checked>
+                                    <label class="form-check-label" for="customerRegEmail">
+                                        New Customer Registration
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="reviewEmail" checked>
+                                    <label class="form-check-label" for="reviewEmail">
+                                        New Product Reviews
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-3">Admin Notifications</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Notification Frequency</label>
+                                        <select class="form-select">
+                                            <option selected>Immediately</option>
+                                            <option>Hourly Digest</option>
+                                            <option>Daily Digest</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Notification Method</label>
+                                        <select class="form-select">
+                                            <option selected>Email Only</option>
+                                            <option>SMS Only</option>
+                                            <option>Both Email & SMS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECURITY SETTINGS -->
+                        <div class="tab-pane fade" id="security-settings">
+                            <h5 class="fw-bold mb-4">Security Settings</h5>
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-3">Two-Factor Authentication</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="enable2FA">
+                                    <label class="form-check-label" for="enable2FA">
+                                        Enable 2FA for Admin Login
+                                    </label>
+                                </div>
+                                <div class="alert alert-info">
+                                    <small><i class="fas fa-info-circle me-2"></i> Two-factor authentication adds an extra layer of security to your account.</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-3">Password Policy</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="strongPasswords" checked>
+                                    <label class="form-check-label" for="strongPasswords">
+                                        Require Strong Passwords
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="passwordExpiry">
+                                    <label class="form-check-label" for="passwordExpiry">
+                                        Password Expiry (90 days)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="fw-bold mb-3">Session Management</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Session Timeout</label>
+                                        <select class="form-select">
+                                            <option>15 minutes</option>
+                                            <option selected>30 minutes</option>
+                                            <option>1 hour</option>
+                                            <option>2 hours</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Max Login Attempts</label>
+                                        <select class="form-select">
+                                            <option>3 attempts</option>
+                                            <option selected>5 attempts</option>
+                                            <option>10 attempts</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STORE SETTINGS -->
+                        <div class="tab-pane fade" id="store-settings">
+                            <h5 class="fw-bold mb-4">Store Settings</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Store Status</label>
+                                    <select class="form-select">
+                                        <option selected>Open</option>
+                                        <option>Closed (Maintenance)</option>
+                                        <option>Closed (Holiday)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Maintenance Mode</label>
+                                    <select class="form-select">
+                                        <option selected>Disabled</option>
+                                        <option>Enabled</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Store Address</label>
+                                    <textarea class="form-control" rows="2">123 Luxury Street,pak lhr</textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Store Phone</label>
+                                    <input type="text" class="form-control" value="+91 22 1234 5678">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Store Support Hours</label>
+                                    <input type="text" class="form-control" value="9:00 AM - 6:00 PM (Mon-Sat)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SHIPPING SETTINGS -->
+                        <div class="tab-pane fade" id="shipping-settings">
+                            <h5 class="fw-bold mb-4">Shipping Settings</h5>
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-3">Shipping Methods</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="standardShipping" checked>
+                                    <label class="form-check-label" for="standardShipping">
+                                        Standard Shipping (3-5 days)
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="expressShipping" checked>
+                                    <label class="form-check-label" for="expressShipping">
+                                        Express Shipping (1-2 days)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="freeShipping">
+                                    <label class="form-check-label" for="freeShipping">
+                                        Free Shipping (Orders above 5000)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Default Shipping Rate</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">Rs/-</span>
+                                        <input type="number" class="form-control" value="99">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Express Shipping Rate</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">Rs.</span>
+                                        <input type="number" class="form-control" value="199">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Free Shipping Threshold</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">Rs.</span>
+                                        <input type="number" class="form-control" value="5000">
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MY PROFILE PAGE -->
+<div id="profile-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">My Profile</h1>
+        <button class="btn btn-primary" id="updateProfileBtn">
+            <i class="fas fa-save me-2"></i> Update Profile
+        </button>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <!-- Profile Card -->
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <div class="profile-avatar mb-3">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0a192f&color=fff&bold=true&size=150" 
+                             class="rounded-circle" width="120" alt="Admin">
+                        <div class="avatar-upload mt-3">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-camera me-1"></i> Change Photo
+                            </button>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-1">Admin User</h4>
+                    <p class="text-muted mb-2">Super Administrator</p>
+                    <span class="badge bg-success mb-3">Active</span>
+                    <div class="profile-stats mt-3">
+                        <div class="row">
+                            <div class="col-6">
+                                <h5 class="fw-bold mb-1">1,248</h5>
+                                <small class="text-muted">Orders</small>
+                            </div>
+                            <div class="col-6">
+                                <h5 class="fw-bold mb-1">5,642</h5>
+                                <small class="text-muted">Customers</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-8">
+            <!-- Profile Form -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-4">Personal Information</h5>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" value="Admin">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" value="User">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" value="admin@luxecart.com">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" value="+91 98765 43210">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Bio</label>
+                                <textarea class="form-control" rows="3" placeholder="Tell us about yourself">Experienced administrator with 5+ years in e-commerce management. Passionate about creating seamless shopping experiences.</textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" value="Administration">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Role</label>
+                                <input type="text" class="form-control" value="Super Admin" disabled>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Account Security -->
+            
+        </div>
+    </div>
+</div>
+
+<!-- ACCOUNT SETTINGS PAGE -->
+<div id="account-settings-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Account Settings</h1>
+        <button class="btn btn-primary">
+            <i class="fas fa-save me-2"></i> Save Changes
+        </button>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-4">Account Preferences</h5>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Email Preferences</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="orderUpdates" checked>
+                            <label class="form-check-label" for="orderUpdates">
+                                Order updates and notifications
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="promotionalEmails" checked>
+                            <label class="form-check-label" for="promotionalEmails">
+                                Promotional emails and offers
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="newsletter" checked>
+                            <label class="form-check-label" for="newsletter">
+                                Weekly newsletter
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Interface Preferences</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Theme</label>
+                                <select class="form-select">
+                                    <option selected>Light</option>
+                                    <option>Dark</option>
+                                    <option>Auto (System)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Language</label>
+                                <select class="form-select">
+                                    <option selected>English</option>
+                                    <option>Urdu</option>
+                                    <option>Spanish</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Time Format</label>
+                                <select class="form-select">
+                                    <option selected>12-hour</option>
+                                    <option>24-hour</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date Format</label>
+                                <select class="form-select">
+                                    <option selected>DD/MM/YYYY</option>
+                                    <option>MM/DD/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="fw-bold mb-3">Dashboard Preferences</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="showRecentOrders" checked>
+                            <label class="form-check-label" for="showRecentOrders">
+                                Show recent orders on dashboard
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="showStatsCards" checked>
+                            <label class="form-check-label" for="showStatsCards">
+                                Show statistics cards
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showCharts" checked>
+                            <label class="form-check-label" for="showCharts">
+                                Show charts and graphs
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Danger Zone -->
+            <div class="card border-0 shadow-sm border-danger">
+                <div class="card-header bg-white border-danger">
+                    <h5 class="fw-bold mb-0 text-danger">Danger Zone</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <p class="text-muted small mb-3">These actions are irreversible. Please proceed with caution.</p>
+                        <button class="btn btn-outline-danger w-100 mb-2">
+                            <i class="fas fa-download me-2"></i> Export Account Data
+                        </button>
+                        <button class="btn btn-outline-danger w-100 mb-2">
+                            <i class="fas fa-ban me-2"></i> Deactivate Account
+                        </button>
+                        <button class="btn btn-danger w-100">
+                            <i class="fas fa-trash me-2"></i> Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+
+           
+        </div>
+    </div>
+</div>
+
+<!-- HELP CENTER PAGE -->
+<div id="help-center-content" class="page-template" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Help Center</h1>
+        <button class="btn btn-primary">
+            <i class="fas fa-headset me-2"></i> Contact Support
+        </button>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- FAQ Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-4">Frequently Asked Questions</h5>
+                    
+                    <div class="accordion" id="helpAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#help1">
+                                    How do I add a new product?
+                                </button>
+                            </h2>
+                            <div id="help1" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>To add a new product, navigate to the <strong>Products</strong> page and click the <strong>"Add New Product"</strong> button. Fill in the required details including product name, description, price, and upload images.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help2">
+                                    How do I process an order?
+                                </button>
+                            </h2>
+                            <div id="help2" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>Go to the <strong>Orders</strong> page, find the order you want to process, and click the action button. You can update the status, generate invoice, and mark as shipped.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help3">
+                                    How do I generate reports?
+                                </button>
+                            </h2>
+                            <div id="help3" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>Visit the <strong>Analytics</strong> page where you can view various reports. Use the export button to download reports in PDF or Excel format.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+           
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Support Contact -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Contact Support</h5>
+                    <div class="mb-3">
+                        <p class="text-muted small mb-3">Our support team is available 24/7 to help you with any issues.</p>
+                        <div class="support-contact mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-envelope text-primary me-2"></i>
+                                <span>support@luxecart.com</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-phone text-success me-2"></i>
+                                <span>+91 1800 123 4567</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-clock text-warning me-2"></i>
+                                <span>24/7 Support</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6 class="fw-bold mb-3">Submit a Ticket</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" placeholder="Enter subject">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="3" placeholder="Describe your issue"></textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane me-2"></i> Submit Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+  
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+ 
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const wrapper = document.getElementById('wrapper');
+    
+   
+    sidebarToggle.addEventListener('click', function () {
+        wrapper.classList.toggle('toggled');
+        
+        const isMobile = window.innerWidth <= 992;
+        if (isMobile && wrapper.classList.contains('toggled')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
+    
+
+    if (sidebarClose) {
+        sidebarClose.addEventListener('click', function () {
+            wrapper.classList.remove('toggled');
+            document.body.style.overflow = '';
+        });
+    }
+    
+ 
+    document.addEventListener('click', function(event) {
+        const sidebar = document.getElementById('sidebar-wrapper');
+        const isMobile = window.innerWidth <= 992;
+        
+        if (isMobile && 
+            wrapper.classList.contains('toggled') &&
+            !sidebar.contains(event.target) && 
+            event.target !== sidebarToggle &&
+            !sidebarToggle.contains(event.target)) {
+            
+            wrapper.classList.remove('toggled');
+            document.body.style.overflow = '';
+        }
+    });
+    
+  
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 992) {
+            wrapper.classList.remove('toggled');
+            document.body.style.overflow = '';
+        }
+    });
+    
+
+    function initSalesChart() {
+        const ctx = document.getElementById('salesChart');
+        if (ctx) {
+            const salesChart = new Chart(ctx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+                    datasets: [{
+                        label: 'Sales (in Rs.)',
+                        data: [120000, 190000, 150000, 250000, 220000, 300000, 284750],
+                        borderColor: '#0a192f',
+                        backgroundColor: 'rgba(10, 25, 47, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rs' + (value/1000).toFixed(0) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+    
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuItems = document.querySelectorAll('.sidebar-menu .list-group-item[data-page]');
+        const viewStoreBtn = document.getElementById('viewStoreBtn');
+        const dropdownItems = document.querySelectorAll('.dropdown-menu .dropdown-item[data-page]');
+        const dynamicContent = document.getElementById('dynamic-content');
+        const pageTitle = document.getElementById('page-title');
+        
+
+        const pageTitles = {
+            'dashboard': 'Dashboard',
+            'products': 'Products',
+            'orders': 'Orders',
+            'customers': 'Customers',
+            'analytics': 'Analytics',
+            'settings': 'Settings',
+            'profile': 'My Profile',
+            'account-settings': 'Account Settings',
+            'help-center': 'Help Center'
+        };
+
+        function loadPage(pageName) {
+
+            const contentTemplate = document.getElementById(pageName + '-content');
+            
+            if (contentTemplate) {
+
+                const content = contentTemplate.cloneNode(true);
+                content.style.display = 'block';
+                content.classList.remove('page-template');
+                
+
+                dynamicContent.innerHTML = '';
+                dynamicContent.appendChild(content);
+                
+
+                if (pageTitle) {
+                    pageTitle.textContent = pageTitles[pageName] || 'Dashboard';
+                }
+                
+              
+                menuItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-page') === pageName) {
+                        item.classList.add('active');
+                    }
+                });
+                
+
+                if (pageName === 'dashboard') {
+                    initSalesChart();
+                }
+                
+                if (window.innerWidth <= 992) {
+                    wrapper.classList.remove('toggled');
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+        
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageName = this.getAttribute('data-page');
+                if (pageName) {
+                    loadPage(pageName);
+                }
+            });
+        });
+
+        if (viewStoreBtn) {
+            viewStoreBtn.addEventListener('click', function(e) {
+                e
+                if (window.innerWidth <= 992) {
+                    wrapper.classList.remove('toggled');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+        
+
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageName = this.getAttribute('data-page');
+                if (pageName) {
+                    loadPage(pageName);
+                }
+            });
+        });
+        loadPage('dashboard');
+    });
+</script>
+</body>
+</html>
